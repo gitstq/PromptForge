@@ -1,115 +1,243 @@
 """
-Prompt data model - Core data structures for prompt templates.
+Prompt Data Model - Core data structures for PromptForge.
 """
 
+import hashlib
 import re
+import time
 import uuid
-import copy
-from datetime import datetime, timezone
-from typing import Dict, List, Optional, Any
+from dataclasses import dataclass, field, asdict
+from typing import Optional, List, Dict, Any
 
 
-class PromptTemplate:
-    """Represents a single prompt template with metadata, variables, and versioning."""
+@dataclass
+class PromptVersion:
+    """A single version snapshot of a prompt."""
+    version: int
+    content: str
+    system_prompt: Optional[str] = None
+    timestamp: float = field(default_factory=time.time)
+    change_note: str = ""
 
-    def __init__(
-        self,
-        name: str,
-        content: str,
-        description: str = "",
-        category: str = "general",
-        tags: Optional[List[str]] = None,
-        variables: Optional[Dict[str, str]] = None,
-        template_id: Optional[str] = None,
-        created_at: Optional[str] = None,
-        updated_at: Optional[str] = None,
-        version: int = 1,
-        usage_count: int = 0,
-        rating: float = 0.0,
-        author: str = "",
-        source: str = "",
-    ):
-        self.id = template_id or str(uuid.uuid4())[:8]
-        self.name = name
-        self.content = content
-        self.description = description
-        self.category = category
-        self.tags = tags or []
-        self.variables = variables or {}
-        self.created_at = created_at or datetime.now(timezone.utc).isoformat()
-        self.updated_at = updated_at or datetime.now(timezone.utc).isoformat()
-        self.version = version
-        self.usage_count = usage_count
-        self.rating = rating
-        self.author = author
-        self.source = source
+    @property
+    def content_hash(self) -> str:
+        return hashlib.sha256(self.content.encode()).hexdigest()[:16]
 
-    def extract_variables(self) -> List[str]:
-        """Extract {{variable}} placeholders from content."""
-        return list(set(re.findall(r"\{\{(\w+(?:\.\w+)*)\}\}", self.content)))
-
-    def render(self, values: Optional[Dict[str, str]] = None) -> str:
-        """Render the template by replacing variables with provided values."""
-        result = self.content
-        merged = {**self.variables, **(values or {})}
-
-        for key, value in merged.items():
-            result = result.replace("{{" + key + "}}", str(value))
-
-        # Check for unresolved variables
-        unresolved = re.findall(r"\{\{(\w+(?:\.\w+)*)\}\}", result)
-        if unresolved:
-            for var in unresolved:
-                result = result.replace("{{" + var + "}}", f"<{var}>")
-
-        return result
-
-    def update_content(self, new_content: str, bump_version: bool = True) -> None:
-        """Update template content and optionally bump version."""
-        old_content = self.content
-        self.content = new_content
-        self.updated_at = datetime.now(timezone.utc).isoformat()
-        if bump_version and old_content != new_content:
-            self.version += 1
+    @property
+    def time_str(self) -> str:
+        from datetime import datetime
+        return datetime.fromtimestamp(self.timestamp).strftime("%Y-%m-%d %H:%M:%S")
 
     def to_dict(self) -> Dict[str, Any]:
-        """Serialize template to dictionary."""
+        return {
+            "version": self.version,
+            "content": self.content,
+            "system_prompt": self.system_prompt,
+            "timestamp": self.timestamp,
+            "change_note": self.change_note,
+        }
+
+    @classmethod
+    def from_dict(cls, data: Dict[str, Any]) -> "PromptVersion":
+        return cls(**data)
+
+
+@dataclass
+class Prompt:
+    """A managed prompt with version history and metadata."""
+    id: str = field(default_factory=lambda: uuid.uuid4().hex[:12])
+    name: str = ""
+    content: str = ""
+    system_prompt: Optional[str] = None
+    description: str = ""
+    category: str = "general"
+    tags: List[str] = field(default_factory=list)
+    variables: List[str] = field(default_factory=list)
+    versions: List[PromptVersion] = field(default_factory=list)
+    current_version: int = 0
+    created_at: float = field(default_factory=time.time)
+    modified_at: float = field(default_factory=time.time)
+    encrypted: bool = False
+    score: Optional[Dict[str, float]] = None
+    metadata: Dict[str, Any] = field(default_factory=dict)
+
+    def __post_init__(self):
+        if self.content and not self.variables:
+            self.variables = self._extract_variables()
+        if not self.versions and self.content:
+            self.versions = [PromptVersion(version=1, content=self.content, system_prompt=self.system_prompt)]
+            self.current_version = 1
+
+    def _extract_variables(self) -> List[str]:
+        """Extract {{variable}} placeholders from content."""
+        return list(set(re.findall(r'\{\{(\w+)\}\}', self.content)))
+
+    @property
+    def latest_version(self) -> Optional[PromptVersion]:
+        if self.versions:
+            return self.versions[-1]
+        return None
+
+    def add_version(self, content: str, system_prompt: Optional[str] = None, note: str = "") -> PromptVersion:
+        """Add a new version to the prompt history."""
+        new_ver = PromptVersion(
+            version=len(self.versions) + 1,
+            content=content,
+            system_prompt=system_prompt or self.system_prompt,
+            timestamp=time.time(),
+            change_note=note,
+        )
+        self.versions.append(new_ver)
+        self.content = content
+        if system_prompt is not None:
+            self.system_prompt = system_prompt
+        self.current_version = new_ver.version
+        self.modified_at = time.time()
+        self.variables = self._extract_variables()
+        return new_ver
+
+    def get_version(self, version: int) -> Optional[PromptVersion]:
+        for v in self.versions:
+            if v.version == version:
+                return v
+        return None
+
+    def rollback(self, version: int) -> bool:
+        """Rollback to a specific version."""
+        target = self.get_version(version)
+        if target:
+            self.content = target.content
+            self.system_prompt = target.system_prompt
+            self.current_version = version
+            self.modified_at = time.time()
+            self.variables = self._extract_variables()
+            return True
+        return False
+
+    def render(self, variables: Dict[str, str]) -> str:
+        """Render the prompt with given variable values."""
+        result = self.content
+        for key, value in variables.items():
+            result = result.replace(f"{{{{{key}}}}}", str(value))
+        return result
+
+    @property
+    def word_count(self) -> int:
+        return len(self.content.split())
+
+    @property
+    def char_count(self) -> int:
+        return len(self.content)
+
+    @property
+    def created_str(self) -> str:
+        from datetime import datetime
+        return datetime.fromtimestamp(self.created_at).strftime("%Y-%m-%d %H:%M:%S")
+
+    @property
+    def modified_str(self) -> str:
+        from datetime import datetime
+        return datetime.fromtimestamp(self.modified_at).strftime("%Y-%m-%d %H:%M:%S")
+
+    def to_dict(self) -> Dict[str, Any]:
         return {
             "id": self.id,
             "name": self.name,
             "content": self.content,
+            "system_prompt": self.system_prompt,
             "description": self.description,
             "category": self.category,
             "tags": self.tags,
             "variables": self.variables,
+            "versions": [v.to_dict() for v in self.versions],
+            "current_version": self.current_version,
             "created_at": self.created_at,
-            "updated_at": self.updated_at,
-            "version": self.version,
-            "usage_count": self.usage_count,
-            "rating": self.rating,
-            "author": self.author,
-            "source": self.source,
+            "modified_at": self.modified_at,
+            "encrypted": self.encrypted,
+            "score": self.score,
+            "metadata": self.metadata,
         }
 
     @classmethod
-    def from_dict(cls, data: Dict[str, Any]) -> "PromptTemplate":
-        """Deserialize template from dictionary."""
-        # Map 'id' key to 'template_id' parameter
-        if "id" in data and "template_id" not in data:
-            data = dict(data)
-            data["template_id"] = data.pop("id")
+    def from_dict(cls, data: Dict[str, Any]) -> "Prompt":
+        versions = [PromptVersion.from_dict(v) for v in data.pop("versions", [])]
+        data["versions"] = versions
         return cls(**data)
 
-    def clone(self, new_name: Optional[str] = None) -> "PromptTemplate":
-        """Create a deep copy of this template."""
-        new_data = copy.deepcopy(self.to_dict())
-        new_data["id"] = str(uuid.uuid4())[:8]
-        new_data["name"] = new_name or f"{self.name} (copy)"
-        new_data["created_at"] = datetime.now(timezone.utc).isoformat()
-        new_data["updated_at"] = datetime.now(timezone.utc).isoformat()
-        new_data["version"] = 1
-        new_data["usage_count"] = 0
-        return PromptTemplate.from_dict(new_data)
 
-    def __repr__(self) -> str:
-        return f"PromptTemplate(id={self.id}, name={self.name!r}, version={self.version})"
+@dataclass
+class Template:
+    """A reusable prompt template."""
+    name: str = ""
+    content: str = ""
+    description: str = ""
+    variables: List[str] = field(default_factory=list)
+    created_at: float = field(default_factory=time.time)
+
+    def __post_init__(self):
+        if self.content and not self.variables:
+            self.variables = list(set(re.findall(r'\{\{(\w+)\}\}', self.content)))
+
+    def render(self, variables: Dict[str, str]) -> str:
+        result = self.content
+        for key, value in variables.items():
+            result = result.replace(f"{{{{{key}}}}}", str(value))
+        return result
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "name": self.name,
+            "content": self.content,
+            "description": self.description,
+            "variables": self.variables,
+            "created_at": self.created_at,
+        }
+
+    @classmethod
+    def from_dict(cls, data: Dict[str, Any]) -> "Template":
+        return cls(**data)
+
+
+@dataclass
+class ScoreResult:
+    """Result of prompt quality analysis."""
+    overall: float = 0.0
+    clarity: float = 0.0
+    specificity: float = 0.0
+    structure: float = 0.0
+    actionability: float = 0.0
+    context_richness: float = 0.0
+    suggestions: List[str] = field(default_factory=list)
+    strengths: List[str] = field(default_factory=list)
+
+    @property
+    def grade(self) -> str:
+        if self.overall >= 90:
+            return "A+"
+        elif self.overall >= 80:
+            return "A"
+        elif self.overall >= 70:
+            return "B"
+        elif self.overall >= 60:
+            return "C"
+        elif self.overall >= 50:
+            return "D"
+        return "F"
+
+    @property
+    def grade_color(self) -> str:
+        colors = {"A+": "🟢", "A": "🟢", "B": "🟡", "C": "🟠", "D": "🔴", "F": "🔴"}
+        return colors.get(self.grade, "⚪")
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "overall": self.overall,
+            "grade": self.grade,
+            "clarity": self.clarity,
+            "specificity": self.specificity,
+            "structure": self.structure,
+            "actionability": self.actionability,
+            "context_richness": self.context_richness,
+            "suggestions": self.suggestions,
+            "strengths": self.strengths,
+        }

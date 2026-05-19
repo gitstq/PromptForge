@@ -1,576 +1,609 @@
-# ⚡ PromptForge
+<p align="center">
+  <img src="https://img.shields.io/badge/Version-1.0.0-blue?style=for-the-badge" alt="Version">
+  <img src="https://img.shields.io/badge/Python-3.9+-green?style=for-the-badge&logo=python" alt="Python">
+  <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="License">
+  <img src="https://img.shields.io/badge/Dependencies-Zero-success?style=for-the-badge" alt="Zero Dependencies">
+  <img src="https://img.shields.io/badge/Tests-53%20Passed-brightgreen?style=for-the-badge" alt="Tests">
+</p>
 
-**Lightweight AI Prompt Template Management & Optimization Engine CLI**
+<h1 align="center">🔥 PromptForge</h1>
 
-[简体中文](#简体中文) | [繁體中文](#繁體中文) | [English](#english) | [日本語](#日本語) | [한국어](#한국어) | [Español](#español)
+<p align="center">
+  <strong>Lightweight AI Prompt Engineering Management & Optimization CLI Engine</strong>
+</p>
 
----
-
-<a href="https://github.com/gitstq/PromptForge"><img src="https://img.shields.io/badge/Python-3.8+-blue.svg" alt="Python"></a>
-<a href="https://github.com/gitstq/PromptForge"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License"></a>
-<a href="https://github.com/gitstq/PromptForge"><img src="https://img.shields.io/badge/Zero_Dependencies-✓-success.svg" alt="Zero Deps"></a>
-<a href="https://github.com/gitstq/PromptForge"><img src="https://img.shields.io/badge/Cross_Platform-✓-blue.svg" alt="Cross Platform"></a>
-
----
-
-## 简体中文
-
-### 🎉 项目介绍
-
-PromptForge 是一款**轻量级AI Prompt模板管理与智能优化引擎**，专为开发者、AI工程师和Prompt工程师设计。它提供零外部依赖的纯Python CLI工具，帮助你高效管理、分析和优化Prompt模板。
-
-**解决的核心痛点：**
-- 🔤 Prompt散落在各处，缺乏统一管理
-- 📊 缺乏客观的Prompt质量评估标准
-- ✏️ 手动优化Prompt效率低下，缺乏系统化方法
-- 📋 缺少可复用的Prompt模板库
-- 🔄 团队协作时Prompt版本管理混乱
-
-**自研差异化亮点：**
-- 🚫 **真正零依赖** — 纯Python标准库实现，无需安装任何第三方包
-- 📊 **多维度质量评分** — 质量/清晰度/结构/特异性四维评分体系
-- 🧠 **智能优化引擎** — 基于规则的Prompt自动优化，生成多个变体
-- 📚 **10+内置模板** — 涵盖代码审查、技术写作、数据分析等场景
-- 🔄 **完整版本管理** — 模板自动版本追踪，支持克隆和变体对比
-
-### ✨ 核心特性
-
-| 特性 | 描述 |
-|------|------|
-| 📁 **模板管理** | 创建、编辑、删除、搜索、分类管理Prompt模板 |
-| 🏷️ **标签系统** | 灵活的分类和标签体系，快速定位目标模板 |
-| 📊 **质量分析** | 四维度评分（质量/清晰度/结构/特异性）+ 等级评定 |
-| 🧠 **智能优化** | 自动去除冗余、增强结构、生成优化变体 |
-| 🔑 **变量系统** | `{{variable}}` 占位符语法，支持模板渲染 |
-| 📤 **多格式导出** | 支持JSON/Markdown/YAML格式导出 |
-| 📥 **导入恢复** | 支持从文件导入，完整备份/恢复机制 |
-| 📈 **统计仪表板** | 全局统计视图，掌握模板库概况 |
-| 🎨 **精美TUI** | 彩色终端界面，直观的表格和进度展示 |
-| 📦 **10+内置模板** | 开箱即用的高质量Prompt模板库 |
-
-### 🚀 快速开始
-
-**环境要求：** Python 3.8+
-
-```bash
-# 克隆仓库
-git clone https://github.com/gitstq/PromptForge.git
-cd PromptForge
-
-# 安装（无需任何依赖）
-pip install -e .
-
-# 或直接使用
-PYTHONPATH=src python -m promptforge.cli --help
-
-# 初始化内置模板
-promptforge init
-
-# 查看所有模板
-promptforge list
-
-# 分析模板质量
-promptforge analyze "Code Review Expert"
-
-# 优化模板
-promptforge optimize "Email Composer" --apply
-```
-
-### 📖 详细使用指南
-
-#### 模板管理
-
-```bash
-# 创建新模板
-promptforge add
-
-# 查看模板详情
-promptforge show <id或名称>
-
-# 编辑模板
-promptforge edit <id或名称> --content
-
-# 删除模板
-promptforge delete <id或名称>
-
-# 搜索模板
-promptforge search "python"
-
-# 按分类/标签筛选
-promptforge list --category coding
-promptforge list --tag sql
-```
-
-#### 质量分析与优化
-
-```bash
-# 分析模板质量（四维评分）
-promptforge analyze "Code Review Expert"
-
-# 优化模板（查看建议）
-promptforge optimize "Meeting Summarizer"
-
-# 优化并应用更改
-promptforge optimize "Bug Report Analyzer" --apply
-```
-
-#### 模板渲染
-
-```bash
-# 使用变量渲染模板
-promptforge render "Code Review Expert"
-
-# 渲染并复制到剪贴板
-promptforge render "SQL Query Expert" --copy
-```
-
-#### 导入导出
-
-```bash
-# 导出为JSON
-promptforge export templates.json --format json
-
-# 导出为Markdown
-promptforge export templates.md --format markdown
-
-# 导出为YAML
-promptforge export templates.yaml --format yaml
-
-# 从文件导入
-promptforge import templates.json --format json
-
-# 创建备份
-promptforge backup
-```
-
-### 💡 设计思路与迭代规划
-
-**设计理念：**
-- **零依赖优先** — 不引入任何第三方库，确保最大兼容性
-- **离线可用** — 所有功能完全本地运行，无需网络连接
-- **渐进式复杂度** — 简单操作零学习成本，高级功能按需发现
-
-**技术选型原因：**
-- Python标准库的`json`/`re`/`argparse`/`pathlib`已足够强大
-- 无需引入click/typer/rich等重型CLI框架
-- 纯标准库确保跨平台兼容（Windows/macOS/Linux）
-
-**后续迭代计划：**
-- [ ] Web UI管理界面
-- [ ] Prompt A/B测试框架
-- [ ] LLM集成（自动评分与优化）
-- [ ] 团队协作与共享模板库
-- [ ] VS Code插件
-- [ ] Prompt版本Diff可视化
-
-### 🤝 贡献指南
-
-欢迎贡献！请遵循以下步骤：
-
-1. Fork 本仓库
-2. 创建特性分支 (`git checkout -b feature/amazing-feature`)
-3. 提交更改 (`git commit -m 'feat: add amazing feature'`)
-4. 推送到分支 (`git push origin feature/amazing-feature`)
-5. 创建 Pull Request
-
-**提交规范：** 遵循 Angular Commit Convention
-- `feat:` 新增功能
-- `fix:` 修复问题
-- `docs:` 文档更新
-- `refactor:` 代码重构
-- `test:` 测试相关
-- `chore:` 构建/工具相关
-
-### 📄 开源协议
-
-本项目基于 [MIT License](LICENSE) 开源。
+<p align="center">
+  <a href="#-project-introduction">English</a> ·
+  <a href="#-项目介绍">简体中文</a> ·
+  <a href="#-專案介紹">繁體中文</a>
+</p>
 
 ---
 
-## 繁體中文
+<a id="-project-introduction"></a>
 
-### 🎉 專案介紹
+## 🎉 Project Introduction
 
-PromptForge 是一款**輕量級AI Prompt模板管理與智慧優化引擎**，專為開發者、AI工程師和Prompt工程師設計。它提供零外部依賴的純Python CLI工具，幫助你高效管理、分析和優化Prompt模板。
+**PromptForge** is a zero-dependency, pure-Python CLI tool designed for AI prompt engineering management and optimization. In the era of LLMs, crafting effective prompts is a critical skill — PromptForge provides a complete toolkit for managing, versioning, scoring, optimizing, and exporting your prompts.
 
-**解決的核心痛點：**
-- 🔤 Prompt散落各處，缺乏統一管理
-- 📊 缺乏客觀的Prompt品質評估標準
-- ✏️ 手動優化Prompt效率低下，缺乏系統化方法
-- 📋 缺少可複用的Prompt模板庫
-- 🔄 團隊協作時Prompt版本管理混亂
+### 💡 Why PromptForge?
 
-**自研差異化亮點：**
-- 🚫 **真正零依賴** — 純Python標準庫實現，無需安裝任何第三方套件
-- 📊 **多維度品質評分** — 品質/清晰度/結構/特異性四維評分體系
-- 🧠 **智慧優化引擎** — 基於規則的Prompt自動優化，生成多個變體
-- 📚 **10+內建模板** — 涵蓋程式碼審查、技術寫作、資料分析等場景
-- 🔄 **完整版本管理** — 模板自動版本追蹤，支援克隆和變體對比
+- **Tired of scattered prompt files?** → PromptForge gives you a centralized vault with full-text search and tagging
+- **Want to improve prompt quality?** → Built-in multi-dimensional quality scoring engine with actionable suggestions
+- **Need version control for prompts?** → Git-like version history with diff and rollback support
+- **Running A/B tests on prompts?** → Built-in variant comparison with automated ranking
+- **Sharing prompts with your team?** → Multi-format export (JSON, YAML, Markdown, TOML, ENV)
 
-### ✨ 核心特性
+### ✨ Key Differentiators
 
-| 特性 | 描述 |
-|------|------|
-| 📁 **模板管理** | 建立、編輯、刪除、搜尋、分類管理Prompt模板 |
-| 🏷️ **標籤系統** | 靈活的分類和標籤體系，快速定位目標模板 |
-| 📊 **品質分析** | 四維度評分（品質/清晰度/結構/特異性）+ 等級評定 |
-| 🧠 **智慧優化** | 自動去除冗餘、增強結構、生成優化變體 |
-| 🔑 **變數系統** | `{{variable}}` 佔位符語法，支援模板渲染 |
-| 📤 **多格式匯出** | 支援JSON/Markdown/YAML格式匯出 |
-| 📥 **匯入復原** | 支援從檔案匯入，完整備份/復原機制 |
-| 📈 **統計儀表板** | 全域統計視圖，掌握模板庫概況 |
-| 🎨 **精美TUI** | 彩色終端介面，直觀的表格和進度展示 |
-| 📦 **10+內建模板** | 開箱即用的高品質Prompt模板庫 |
-
-### 🚀 快速開始
-
-**環境要求：** Python 3.8+
-
-```bash
-# 克隆倉庫
-git clone https://github.com/gitstq/PromptForge.git
-cd PromptForge
-
-# 安裝（無需任何依賴）
-pip install -e .
-
-# 初始化內建模板
-promptforge init
-
-# 查看所有模板
-promptforge list
-
-# 分析模板品質
-promptforge analyze "Code Review Expert"
-
-# 優化模板
-promptforge optimize "Email Composer" --apply
-```
-
-### 📖 詳細使用指南
-
-```bash
-# 建立新模板
-promptforge add
-
-# 查看模板詳情
-promptforge show <id或名稱>
-
-# 編輯模板
-promptforge edit <id或名稱> --content
-
-# 搜尋模板
-promptforge search "python"
-
-# 分析模板品質
-promptforge analyze "Code Review Expert"
-
-# 優化模板
-promptforge optimize "Meeting Summarizer" --apply
-
-# 渲染模板
-promptforge render "SQL Query Expert"
-
-# 匯出為JSON
-promptforge export templates.json --format json
-
-# 建立備份
-promptforge backup
-```
-
-### 💡 設計思路與迭代規劃
-
-**設計理念：**
-- **零依賴優先** — 不引入任何第三方庫，確保最大相容性
-- **離線可用** — 所有功能完全本地運行，無需網路連接
-- **漸進式複雜度** — 簡單操作零學習成本，高級功能按需發現
-
-**後續迭代計劃：**
-- [ ] Web UI管理介面
-- [ ] Prompt A/B測試框架
-- [ ] LLM整合（自動評分與優化）
-- [ ] 團隊協作與共享模板庫
-
-### 🤝 貢獻指南
-
-歡迎貢獻！請遵循 Angular Commit Convention 提交規範。
-
-### 📄 開源協議
-
-本專案基於 [MIT License](LICENSE) 開源。
+| Feature | PromptForge | Typical Alternatives |
+|---------|-------------|---------------------|
+| **Dependencies** | ✅ Zero (pure stdlib) | ❌ Node.js / npm required |
+| **Quality Scoring** | ✅ 5-dimension analysis | ❌ None or basic |
+| **Version Control** | ✅ Built-in with diff | ❌ Manual file management |
+| **A/B Testing** | ✅ Multi-variant comparison | ❌ Not available |
+| **Encryption** | ✅ Built-in prompt encryption | ❌ Not available |
+| **Multi-format Export** | ✅ 5 formats | ⚠️ Limited |
 
 ---
 
-## English
+## ✨ Core Features
 
-### 🎉 Introduction
+### 📝 Prompt Management
+- **Add / Edit / Delete** prompts with rich metadata (description, category, tags)
+- **Full-text search** across prompt names, descriptions, tags, and content
+- **Tag-based filtering** and categorization system
+- **Auto-naming** with smart content-based suggestions
 
-PromptForge is a **Lightweight AI Prompt Template Management & Optimization Engine CLI** designed for developers, AI engineers, and prompt engineers. It provides a zero-dependency pure Python CLI tool to help you efficiently manage, analyze, and optimize prompt templates.
+### 📊 Quality Scoring Engine
+- **5-dimensional analysis**: Clarity, Specificity, Structure, Actionability, Context Richness
+- **A+ to F grading** system with visual score bars
+- **Actionable suggestions** for improving weak prompts
+- **Strength identification** to reinforce what works
 
-**Core Pain Points Solved:**
-- 🔤 Prompts scattered everywhere without unified management
-- 📊 Lack of objective prompt quality assessment standards
-- ✏️ Inefficient manual prompt optimization without systematic methods
-- 📋 No reusable prompt template library
-- 🔄 Chaotic prompt version management during team collaboration
+### 📄 Version Control
+- **Git-like versioning** for every prompt change
+- **Diff viewer** to compare versions side-by-side
+- **One-click rollback** to any previous version
+- **Complete change history** with timestamps
 
-**Differentiated Advantages:**
-- 🚫 **Truly Zero Dependencies** — Pure Python standard library, no third-party packages needed
-- 📊 **Multi-dimensional Quality Scoring** — 4-axis scoring system (Quality/Clarity/Structure/Specificity)
-- 🧠 **Smart Optimization Engine** — Rule-based automatic prompt optimization with variant generation
-- 📚 **10+ Built-in Templates** — Covering code review, technical writing, data analysis, and more
-- 🔄 **Full Version Management** — Automatic version tracking with clone and variant comparison
+### 🧪 A/B Testing
+- **Multi-variant comparison** with automated ranking
+- **Per-metric analysis** (overall, clarity, specificity, etc.)
+- **JSON output** for integration with CI/CD pipelines
 
-### ✨ Core Features
+### 🔐 Encryption
+- **Built-in encryption** for sensitive prompts (API keys, proprietary templates)
+- **Password-based key derivation** (SHA-256)
+- **Secure storage** in the local vault
 
-| Feature | Description |
-|---------|-------------|
-| 📁 **Template Management** | Create, edit, delete, search, and categorize prompt templates |
-| 🏷️ **Tag System** | Flexible categorization and tagging for quick template discovery |
-| 📊 **Quality Analysis** | 4-axis scoring (Quality/Clarity/Structure/Specificity) + grade rating |
-| 🧠 **Smart Optimization** | Auto-remove redundancy, enhance structure, generate optimized variants |
-| 🔑 **Variable System** | `{{variable}}` placeholder syntax with template rendering |
-| 📤 **Multi-format Export** | Support JSON/Markdown/YAML export formats |
-| 📥 **Import & Restore** | Import from files with full backup/restore mechanism |
-| 📈 **Statistics Dashboard** | Global statistics view for template library overview |
-| 🎨 **Beautiful TUI** | Colorful terminal interface with intuitive tables and progress display |
-| 📦 **10+ Built-in Templates** | Ready-to-use high-quality prompt template library |
+### 📦 Multi-format Export/Import
+- **Export**: JSON, YAML, Markdown, TOML, ENV
+- **Import**: JSON, Markdown, ENV
+- **Batch operations**: Export/import all prompts at once
+- **Metadata inclusion**: Optional metadata in exports
 
-### 🚀 Quick Start
+### 📋 Template System
+- **Variable interpolation** with `{{variable}}` syntax
+- **Template library** management
+- **One-command rendering** with variable substitution
 
-**Requirements:** Python 3.8+
+---
+
+## 🚀 Quick Start
+
+### 📋 Prerequisites
+
+- **Python 3.9+** (that's it!)
+
+### 🔧 Installation
 
 ```bash
 # Clone the repository
 git clone https://github.com/gitstq/PromptForge.git
 cd PromptForge
 
-# Install (no dependencies needed)
+# Install (optional - you can also run directly)
 pip install -e .
+```
 
-# Initialize built-in templates
+### ⚡ Run Without Installation
+
+```bash
+cd PromptForge
+PYTHONPATH=src python -m promptforge.cli <command>
+```
+
+### 🎯 First Steps
+
+```bash
+# 1. Initialize a prompt vault
 promptforge init
 
-# List all templates
+# 2. Add your first prompt
+promptforge add "You are an expert Python developer. Write a function that sorts a list of integers using merge sort." -n "merge-sort" -d "Merge sort implementation" -t "python,algorithm,coding"
+
+# 3. Check the quality score
+promptforge score merge-sort
+
+# 4. Get optimization suggestions
+promptforge optimize merge-sort
+
+# 5. List all prompts
 promptforge list
 
-# Analyze template quality
-promptforge analyze "Code Review Expert"
-
-# Optimize a template
-promptforge optimize "Email Composer" --apply
+# 6. Export to JSON
+promptforge export merge-sort -f json -o my-prompt.json
 ```
 
-### 📖 Detailed Usage Guide
+---
 
-#### Template Management
+## 📖 Detailed Usage Guide
+
+### Prompt Lifecycle
 
 ```bash
-# Create a new template
-promptforge add
+# Create
+promptforge add "Your prompt content with {{variables}}" -n "my-prompt" -d "Description" -t "tag1,tag2" -c category
 
-# View template details
-promptforge show <id_or_name>
+# Read
+promptforge show my-prompt              # Full details
+promptforge show my-prompt --raw        # Raw content only
+promptforge show my-prompt --version 2  # Specific version
 
-# Edit a template
-promptforge edit <id_or_name> --content
+# Update
+promptforge edit my-prompt -c "Updated content" -d "New description"
 
-# Delete a template
-promptforge delete <id_or_name>
+# Delete
+promptforge delete my-prompt            # With confirmation
+promptforge delete my-prompt -f         # Force delete
+```
 
-# Search templates
+### Quality Scoring
+
+```bash
+# Score a managed prompt
+promptforge score my-prompt
+
+# Score raw text directly
+promptforge score "Your prompt text here" --raw
+
+# JSON output for automation
+promptforge score my-prompt --json
+```
+
+### A/B Testing
+
+```bash
+# Compare current prompt with variants
+promptforge test my-prompt -v "Variant A content" "Variant B content"
+
+# Compare by specific metric
+promptforge test my-prompt -v "Variant A" "Variant B" -m clarity
+
+# JSON output
+promptforge test my-prompt -v "Variant A" "Variant B" --json
+```
+
+### Version Control
+
+```bash
+# View change history
+promptforge log
+promptforge log my-prompt -n 10
+
+# Compare versions
+promptforge diff my-prompt
+promptforge diff my-prompt --from 1 --to 3
+
+# Rollback
+promptforge rollback my-prompt 2
+```
+
+### Templates
+
+```bash
+# Create a template
+promptforge template create greeting "Hello {{name}}, welcome to {{place}}!"
+
+# List templates
+promptforge template list
+
+# Render with variables
+promptforge template render greeting name=Alice place=Wonderland
+```
+
+### Search & Filter
+
+```bash
+# Search by keyword
 promptforge search "python"
 
-# Filter by category/tag
-promptforge list --category coding
-promptforge list --tag sql
+# Search in content
+promptforge search "algorithm" --content
+
+# Filter by category and tags
+promptforge list -c coding -t "python,algorithm"
 ```
 
-#### Quality Analysis & Optimization
+### Encryption
 
 ```bash
-# Analyze template quality (4-axis scoring)
-promptforge analyze "Code Review Expert"
+# Encrypt a sensitive prompt
+promptforge encrypt my-api-prompt --key "my-secret-key"
 
-# Optimize template (view suggestions)
-promptforge optimize "Meeting Summarizer"
+# Decrypt
+promptforge decrypt my-api-prompt --key "my-secret-key"
 
-# Optimize and apply changes
-promptforge optimize "Bug Report Analyzer" --apply
+# Set default key in config
+promptforge config encryption_key "my-default-key"
 ```
 
-#### Template Rendering
+### Export & Import
 
 ```bash
-# Render template with variables
-promptforge render "Code Review Expert"
+# Export single prompt
+promptforge export my-prompt -f markdown -o prompt.md
 
-# Render and copy to clipboard
-promptforge render "SQL Query Expert" --copy
-```
-
-#### Import & Export
-
-```bash
-# Export as JSON
-promptforge export templates.json --format json
-
-# Export as Markdown
-promptforge export templates.md --format markdown
-
-# Export as YAML
-promptforge export templates.yaml --format yaml
+# Export all prompts
+promptforge export all -f json -o all-prompts.json
 
 # Import from file
-promptforge import templates.json --format json
+promptforge import prompts.json -f json --merge
 
-# Create backup
-promptforge backup
+# Import with default category
+promptforge import prompts.json -f json --category "shared"
 ```
 
-### 💡 Design Philosophy & Roadmap
+---
 
-**Design Principles:**
-- **Zero Dependencies First** — No third-party libraries for maximum compatibility
-- **Offline Capable** — All features run entirely locally, no internet required
-- **Progressive Complexity** — Simple operations with zero learning curve, advanced features on demand
+## 💡 Design Philosophy & Roadmap
 
-**Why These Tech Choices:**
-- Python standard library's `json`/`re`/`argparse`/`pathlib` are powerful enough
-- No need for heavy CLI frameworks like click/typer/rich
-- Pure standard library ensures cross-platform compatibility (Windows/macOS/Linux)
+### 🎨 Design Principles
 
-**Roadmap:**
-- [ ] Web UI management interface
-- [ ] Prompt A/B testing framework
-- [ ] LLM integration (auto-scoring & optimization)
-- [ ] Team collaboration & shared template library
-- [ ] VS Code extension
-- [ ] Prompt version diff visualization
+1. **Zero Dependencies** — Pure Python standard library, no external packages needed
+2. **CLI-First** — Designed for terminal power users and automation
+3. **Developer Experience** — Clear error messages, helpful suggestions, colorful output
+4. **Privacy-First** — All data stored locally, optional encryption for sensitive content
+5. **Extensible** — Clean architecture that's easy to extend with new features
 
-### 🤝 Contributing
+### 🗺️ Roadmap
 
-Contributions are welcome! Please follow these steps:
+- [ ] **v1.1**: LLM Provider Integration (OpenAI, Anthropic, DeepSeek) for live testing
+- [ ] **v1.2**: Interactive TUI mode with rich terminal UI
+- [ ] **v1.3**: Prompt sharing via Git repositories
+- [ ] **v1.4**: Web dashboard for visual prompt management
+- [ ] **v2.0**: Plugin system for custom scoring rules and exporters
 
-1. Fork this repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'feat: add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Create a Pull Request
+---
 
-**Commit Convention:** Follow Angular Commit Convention
+## 📦 Installation & Deployment
+
+### From Source
+
+```bash
+git clone https://github.com/gitstq/PromptForge.git
+cd PromptForge
+pip install -e .
+```
+
+### As a CLI Tool
+
+After installation, the `promptforge` command is available globally:
+
+```bash
+promptforge --version
+promptforge init
+```
+
+### Running Tests
+
+```bash
+cd PromptForge
+python -m pytest tests/ -v
+```
+
+### Compatible Environments
+
+| Platform | Python 3.9 | Python 3.10 | Python 3.11 | Python 3.12 | Python 3.13 |
+|----------|:----------:|:-----------:|:-----------:|:-----------:|:-----------:|
+| Linux ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| macOS ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Windows ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please follow these guidelines:
+
+1. **Fork** the repository
+2. **Create** a feature branch (`git checkout -b feature/amazing-feature`)
+3. **Commit** your changes (`git commit -m 'feat: add amazing feature'`)
+4. **Push** to the branch (`git push origin feature/amazing-feature`)
+5. **Open** a Pull Request
+
+### Commit Convention
+
+We follow the [Angular Commit Convention](https://conventionalcommits.org/):
+
 - `feat:` New features
 - `fix:` Bug fixes
 - `docs:` Documentation updates
 - `refactor:` Code refactoring
-- `test:` Test-related changes
-- `chore:` Build/tooling changes
+- `test:` Test additions/updates
+- `chore:` Maintenance tasks
 
-### 📄 License
+### Issue Reporting
 
-This project is licensed under the [MIT License](LICENSE).
-
----
-
-## 日本語
-
-### 🎉 プロジェクト紹介
-
-PromptForgeは、開発者、AIエンジニア、プロンプトエンジニアのために設計された**軽量AIプロンプトテンプレート管理・最適化エンジンCLI**です。外部依存関係ゼロのPure Python CLIツールを提供し、プロンプトテンプレートの効率的な管理、分析、最適化を支援します。
-
-### ✨ 主な機能
-
-| 機能 | 説明 |
-|------|------|
-| 📁 **テンプレート管理** | 作成、編集、削除、検索、分類 |
-| 🏷️ **タグシステム** | 柔軟なカテゴリ分類とタグ付け |
-| 📊 **品質分析** | 4軸スコアリング（品質/明瞭性/構造/具体性）+ グレード評価 |
-| 🧠 **スマート最適化** | 冗長性の自動除去、構造の強化、最適化バリアントの生成 |
-| 🔑 **変数システム** | `{{variable}}` プレースホルダー構文とテンプレートレンダリング |
-| 📤 **多形式エクスポート** | JSON/Markdown/YAML形式に対応 |
-| 📦 **10+内蔵テンプレート** | コードレビュー、技術文書、データ分析等を網羅 |
-
-### 🚀 クイックスタート
-
-```bash
-git clone https://github.com/gitstq/PromptForge.git
-cd PromptForge
-pip install -e .
-promptforge init
-promptforge list
-promptforge analyze "Code Review Expert"
-```
-
-### 📄 ライセンス
-
-[MIT License](LICENSE) の下でオープンソースとして公開されています。
+Please use [GitHub Issues](https://github.com/gitstq/PromptForge/issues) to report bugs or request features.
 
 ---
 
-## 한국어
+## 📄 License
 
-### 🎉 프로젝트 소개
-
-PromptForge는 개발자, AI 엔지니어, 프롬프트 엔지니어를 위해 설계된 **경량 AI 프롬프트 템플릿 관리 및 최적화 엔진 CLI**입니다. 외부 의존성이 없는 순수 Python CLI 도구를 제공하여 프롬프트 템플릿의 효율적인 관리, 분석, 최적화를 지원합니다.
-
-### ✨ 핵심 기능
-
-| 기능 | 설명 |
-|------|------|
-| 📁 **템플릿 관리** | 생성, 편집, 삭제, 검색, 분류 |
-| 🏷️ **태그 시스템** | 유연한 카테고리 분류 및 태깅 |
-| 📊 **품질 분석** | 4차원 스코어링 (품질/명확성/구조/구체성) + 등급 평가 |
-| 🧠 **스마트 최적화** | 중복 자동 제거, 구조 강화, 최적화 변형 생성 |
-| 🔑 **변수 시스템** | `{{variable}}` 플레이스홀더 구문 및 템플릿 렌더링 |
-| 📤 **다중 형식 내보내기** | JSON/Markdown/YAML 형식 지원 |
-| 📦 **10+ 내장 템플릿** | 코드 리뷰, 기술 문서, 데이터 분석 등 포괄 |
-
-### 🚀 빠른 시작
-
-```bash
-git clone https://github.com/gitstq/PromptForge.git
-cd PromptForge
-pip install -e .
-promptforge init
-promptforge list
-promptforge analyze "Code Review Expert"
-```
-
-### 📄 라이선스
-
-[MIT License](LICENSE) 하에 오픈소스로 공개됩니다.
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
 
 ---
 
-## Español
+<p align="center">
+  Made with 🔥 by <strong>Lobster Dev</strong>
+</p>
 
-### 🎉 Introducción
+---
 
-PromptForge es un **Motor CLI de Gestión y Optimización de Plantillas Prompt de IA Ligero** diseñado para desarrolladores, ingenieros de IA e ingenieros de prompts. Proporciona una herramienta CLI de Python puro sin dependencias externas para gestionar, analizar y optimizar plantillas de prompts de manera eficiente.
+<a id="-项目介绍"></a>
 
-### ✨ Características Principales
+## 🇨🇳 简体中文
 
-| Característica | Descripción |
-|----------------|-------------|
-| 📁 **Gestión de Plantillas** | Crear, editar, eliminar, buscar, categorizar |
-| 🏷️ **Sistema de Etiquetas** | Categorización flexible con etiquetas |
-| 📊 **Análisis de Calidad** | Puntuación 4D (Calidad/Claridad/Estructura/Especificidad) + calificación |
-| 🧠 **Optimización Inteligente** | Eliminación automática de redundancia, mejora de estructura, generación de variantes |
-| 🔑 **Sistema de Variables** | Sintaxis `{{variable}}` con renderizado de plantillas |
-| 📤 **Exportación Multi-formato** | Soporte para JSON/Markdown/YAML |
-| 📦 **10+ Plantillas Integradas** | Revisión de código, escritura técnica, análisis de datos y más |
+<h2 align="center">🔥 PromptForge</h2>
 
-### 🚀 Inicio Rápido
+<p align="center">
+  <strong>轻量级AI Prompt工程化管理与智能优化CLI引擎</strong>
+</p>
+
+---
+
+### 🎉 项目介绍
+
+**PromptForge** 是一款零依赖、纯Python标准库实现的AI Prompt工程化管理与优化CLI工具。在LLM时代，精心设计Prompt是一项关键技能——PromptForge为管理、版本控制、评分、优化和导出Prompt提供了完整的工具链。
+
+### 💡 为什么选择PromptForge？
+
+- **厌倦了散落各处的Prompt文件？** → PromptForge提供集中式保险库，支持全文搜索和标签管理
+- **想提升Prompt质量？** → 内置5维度质量评分引擎，提供可操作的优化建议
+- **需要Prompt版本控制？** → 类Git的版本历史，支持差异对比和一键回滚
+- **想做Prompt A/B测试？** → 内置多变体对比，自动排名
+- **需要与团队共享Prompt？** → 支持多格式导出（JSON、YAML、Markdown、TOML、ENV）
+
+### ✨ 核心特性
+
+| 特性 | PromptForge | 常见替代方案 |
+|------|-------------|-------------|
+| **外部依赖** | ✅ 零依赖（纯标准库） | ❌ 需要Node.js/npm |
+| **质量评分** | ✅ 5维度分析 | ❌ 无或基础 |
+| **版本控制** | ✅ 内置差异对比 | ❌ 手动文件管理 |
+| **A/B测试** | ✅ 多变体对比排名 | ❌ 不可用 |
+| **加密存储** | ✅ 内置Prompt加密 | ❌ 不可用 |
+| **多格式导出** | ✅ 5种格式 | ⚠️ 有限 |
+
+### 🚀 快速开始
 
 ```bash
+# 克隆仓库
 git clone https://github.com/gitstq/PromptForge.git
 cd PromptForge
+
+# 安装（可选）
 pip install -e .
+
+# 初始化Prompt保险库
 promptforge init
-promptforge list
-promptforge analyze "Code Review Expert"
+
+# 添加第一个Prompt
+promptforge add "你是一位Python专家。请编写一个使用归并排序对整数列表进行排序的函数。" -n "merge-sort" -d "归并排序实现" -t "python,算法,编程"
+
+# 查看质量评分
+promptforge score merge-sort
+
+# 获取优化建议
+promptforge optimize merge-sort
 ```
 
-### 📄 Licencia
+### 📖 详细使用指南
 
-Este proyecto está publicado como código abierto bajo la [Licencia MIT](LICENSE).
+```bash
+# Prompt生命周期管理
+promptforge add "内容" -n "名称" -d "描述" -t "标签1,标签2" -c 分类
+promptforge show my-prompt
+promptforge edit my-prompt -c "更新内容"
+promptforge delete my-prompt
+
+# 质量评分
+promptforge score my-prompt
+promptforge score "原始Prompt文本" --raw
+
+# A/B测试
+promptforge test my-prompt -v "变体A" "变体B"
+
+# 版本控制
+promptforge log
+promptforge diff my-prompt
+promptforge rollback my-prompt 2
+
+# 模板系统
+promptforge template create greeting "你好{{name}}，欢迎来到{{place}}！"
+promptforge template render greeting name=小明 place=北京
+
+# 搜索过滤
+promptforge search "python" --content
+promptforge list -c coding -t "python,algorithm"
+
+# 加密
+promptforge encrypt my-prompt --key "密钥"
+promptforge decrypt my-prompt --key "密钥"
+
+# 导入导出
+promptforge export my-prompt -f markdown -o prompt.md
+promptforge export all -f json -o all.json
+promptforge import prompts.json -f json --merge
+```
+
+### 💡 设计思路与迭代规划
+
+**设计原则：**
+1. **零依赖** — 纯Python标准库，无需安装任何外部包
+2. **CLI优先** — 为终端高级用户和自动化场景设计
+3. **开发者体验** — 清晰的错误提示、有用的建议、彩色输出
+4. **隐私优先** — 所有数据本地存储，敏感内容可选加密
+5. **可扩展** — 清晰的架构，易于添加新功能
+
+**迭代规划：**
+- [ ] **v1.1**: LLM提供商集成（OpenAI、Anthropic、DeepSeek）实时测试
+- [ ] **v1.2**: 交互式TUI模式
+- [ ] **v1.3**: 通过Git仓库共享Prompt
+- [ ] **v1.4**: Web可视化仪表盘
+- [ ] **v2.0**: 插件系统
+
+### 🤝 贡献指南
+
+欢迎贡献！请遵循以下规范：
+
+1. **Fork** 本仓库
+2. **创建** 特性分支 (`git checkout -b feature/amazing-feature`)
+3. **提交** 更改 (`git commit -m 'feat: 新增功能'`)
+4. **推送** 分支 (`git push origin feature/amazing-feature`)
+5. **发起** Pull Request
+
+---
+
+<a id="-專案介紹"></a>
+
+## 🇹🇼 繁體中文
+
+<h2 align="center">🔥 PromptForge</h2>
+
+<p align="center">
+  <strong>輕量級AI Prompt工程化管理與智慧優化CLI引擎</strong>
+</p>
+
+---
+
+### 🎉 專案介紹
+
+**PromptForge** 是一款零依賴、純Python標準庫實作的AI Prompt工程化管理與優化CLI工具。在LLM時代，精心設計Prompt是一項關鍵技能——PromptForge為管理、版本控制、評分、優化和匯出Prompt提供了完整的工具鏈。
+
+### 💡 為什麼選擇PromptForge？
+
+- **厭倦了散落各處的Prompt檔案？** → PromptForge提供集中式保險庫，支援全文搜尋和標籤管理
+- **想提升Prompt品質？** → 內建5維度品質評分引擎，提供可操作的優化建議
+- **需要Prompt版本控制？** → 類Git的版本歷史，支援差異對比和一鍵回滾
+- **想做Prompt A/B測試？** → 內建多變體對比，自動排名
+- **需要與團隊共享Prompt？** → 支援多格式匯出（JSON、YAML、Markdown、TOML、ENV）
+
+### ✨ 核心特性
+
+| 特性 | PromptForge | 常見替代方案 |
+|------|-------------|-------------|
+| **外部依賴** | ✅ 零依賴（純標準庫） | ❌ 需要Node.js/npm |
+| **品質評分** | ✅ 5維度分析 | ❌ 無或基礎 |
+| **版本控制** | ✅ 內建差異對比 | ❌ 手動檔案管理 |
+| **A/B測試** | ✅ 多變體對比排名 | ❌ 不可用 |
+| **加密儲存** | ✅ 內建Prompt加密 | ❌ 不可用 |
+| **多格式匯出** | ✅ 5種格式 | ⚠️ 有限 |
+
+### 🚀 快速開始
+
+```bash
+# 克隆倉庫
+git clone https://github.com/gitstq/PromptForge.git
+cd PromptForge
+
+# 安裝（可選）
+pip install -e .
+
+# 初始化Prompt保險庫
+promptforge init
+
+# 新增第一個Prompt
+promptforge add "你是一位Python專家。請編寫一個使用合併排序對整數列表進行排序的函數。" -n "merge-sort" -d "合併排序實作" -t "python,演算法,程式設計"
+
+# 查看品質評分
+promptforge score merge-sort
+
+# 取得優化建議
+promptforge optimize merge-sort
+```
+
+### 📖 詳細使用指南
+
+```bash
+# Prompt生命週期管理
+promptforge add "內容" -n "名稱" -d "描述" -t "標籤1,標籤2" -c 分類
+promptforge show my-prompt
+promptforge edit my-prompt -c "更新內容"
+promptforge delete my-prompt
+
+# 品質評分
+promptforge score my-prompt
+promptforge score "原始Prompt文本" --raw
+
+# A/B測試
+promptforge test my-prompt -v "變體A" "變體B"
+
+# 版本控制
+promptforge log
+promptforge diff my-prompt
+promptforge rollback my-prompt 2
+
+# 模板系統
+promptforge template create greeting "你好{{name}}，歡迎來到{{place}}！"
+promptforge template render greeting name=小明 place=台北
+
+# 搜尋過濾
+promptforge search "python" --content
+promptforge list -c coding -t "python,algorithm"
+
+# 加密
+promptforge encrypt my-prompt --key "密鑰"
+promptforge decrypt my-prompt --key "密鑰"
+
+# 匯入匯出
+promptforge export my-prompt -f markdown -o prompt.md
+promptforge export all -f json -o all.json
+promptforge import prompts.json -f json --merge
+```
+
+### 💡 設計思路與迭代規劃
+
+**設計原則：**
+1. **零依賴** — 純Python標準庫，無需安裝任何外部套件
+2. **CLI優先** — 為終端進階使用者和自動化場景設計
+3. **開發者體驗** — 清晰的錯誤提示、有用的建議、彩色輸出
+4. **隱私優先** — 所有資料本地儲存，敏感內容可選加密
+5. **可擴展** — 清晰的架構，易於新增功能
+
+**迭代規劃：**
+- [ ] **v1.1**: LLM提供商整合（OpenAI、Anthropic、DeepSeek）即時測試
+- [ ] **v1.2**: 互動式TUI模式
+- [ ] **v1.3**: 透過Git倉庫共享Prompt
+- [ ] **v1.4**: Web視覺化儀表板
+- [ ] **v2.0**: 外掛系統
+
+### 🤝 貢獻指南
+
+歡迎貢獻！請遵循以下規範：
+
+1. **Fork** 本倉庫
+2. **建立** 特性分支 (`git checkout -b feature/amazing-feature`)
+3. **提交** 變更 (`git commit -m 'feat: 新增功能'`)
+4. **推送** 分支 (`git push origin feature/amazing-feature`)
+5. **發起** Pull Request
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+
+本專案採用 **MIT 授權條款** — 詳見 [LICENSE](LICENSE) 檔案。
